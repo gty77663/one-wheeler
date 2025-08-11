@@ -1,3 +1,63 @@
+
+
+
+
+void setup() {
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /**
  * @file example-main.cpp
  * @author Joseph Duchesne <josephgeek@gmail.com
@@ -8,6 +68,7 @@
  * @copyright Copyright (c) Joseph Duchesne 2023
  * 
  */
+/*
 #include <math.h>
 #include <stdio.h>
 #include <Arduino.h>
@@ -73,3 +134,4 @@ void loop() {
   }
 
 }
+*/
