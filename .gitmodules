@@ -1,3 +1,9 @@
 [submodule "lib/Fusion"]
 	path = lib/Fusion
 	url = https://github.com/xioTechnologies/Fusion.git
+[submodule "lib/BMI160-Arduino"]
+	path = lib/BMI160-Arduino
+	url = https://github.com/hanyazou/BMI160-Arduino.git
+[submodule "lib/pico-dshot-bidir"]
+	path = lib/pico-dshot-bidir
+	url = https://github.com/josephduchesne/pico-dshot-bidir.git
