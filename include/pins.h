@@ -5,3 +5,5 @@
 
 #define WHEEL_ESC_PIN 2
 #define REACTION_WHEEL_ESC_PIN 0
+
+#define CAL_BUTTON_PIN 19
