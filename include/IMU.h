@@ -2,6 +2,7 @@
 
 #include <math.h>
 #include <Wire.h>
+#include "RPi_Pico_TimerInterrupt.h"
 #include "BMI160Gen.h"
 #include "Fusion/Fusion.h"
 #include "pins.h"
@@ -12,6 +13,7 @@
 #define DEFAULT_ACCEL_RANGE BMI160_ACCEL_RANGE_2G
 
 #define IMU_UPDATE_RATE 0.01f // 10ms update rate
+#define IMU_TIMER_N 1
 
 template <typename T> int sgn(T val) {
     return (T(0) < val) - (val < T(0));
@@ -41,22 +43,36 @@ typedef struct {
     BMI160AccelRange accelRange; // Accelerometer full-scale range
 } IMUConfig;
 
+typedef struct {
+    float roll_offset;   // Roll angle in degrees
+    float pitch_offset;  // Pitch angle in degrees
+    float yaw_offset;    // Yaw angle in degrees
+} IMUEulerCalibration;
+
 class IMU{
 public:
+    IMU() : imu_timer(IMU_TIMER_N), cal({0.0, 0.0, 0.0}) {}
+
     void setConfig(IMUConfig config);
     void setPins(uint8_t SCLPin, uint8_t SDAPin);
     void init();
-    void update();
+    void start();
+    void stop();
     FusionEuler getEulerAngles();
     IMURealData getSensors();
-    // EulerAngles getAnglesAccel();
+    void calibrate();
 
 private:
     void processRawData();
+    void update();
 
+    static bool  timerISR(struct repeating_timer *t);
+    static IMU* instance; // Pointer to the current IMU instance
+    RPI_PICO_Timer imu_timer;
     IMUConfig config;
     IMURawData rawData; // Raw data from the IMU
     IMURealData realData; // Real-world data converted from raw data
     FusionEuler eulerAngles; // Euler angles calculated from the IMU data
     FusionAhrs ahrs;
+    IMUEulerCalibration cal;
 }; 

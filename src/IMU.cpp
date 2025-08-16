@@ -1,5 +1,8 @@
 #include "IMU.h"
 
+
+IMU* IMU::instance = nullptr;
+
 void IMU::setConfig(IMUConfig config) {
     memcpy(&this->config, &config, sizeof(IMUConfig));
     BMI160.setGyroRate(config.gyroRate);
@@ -14,6 +17,8 @@ void IMU::setPins(uint8_t SCLPin, uint8_t SDAPin) {
 }
 
 void IMU::init(void) {
+    instance = this; // Set the static instance pointer to this instance
+
     setPins(IMU_SCL_PIN, IMU_SDA_PIN);
     BMI160.begin(BMI160GenClass::I2C_MODE); // Initialize IMU with I2C mode and default address
     setConfig({
@@ -38,6 +43,9 @@ void IMU::update() {
     );
 
     eulerAngles = FusionQuaternionToEuler(FusionAhrsGetQuaternion(&ahrs));
+    eulerAngles.angle.pitch -= cal.pitch_offset; // Adjust pitch with calibration offset
+    eulerAngles.angle.roll -= cal.roll_offset; // Adjust roll with calibration offset
+    eulerAngles.angle.yaw -= cal.yaw_offset; // Adjust yaw with calibration offset 
 }
 
 FusionEuler IMU::getEulerAngles() {
@@ -89,12 +97,23 @@ void IMU::processRawData(void) {
     }
 }
 
+bool IMU::timerISR(struct repeating_timer *t) {
+    instance->update(); // Call the update method of the current IMU instance
 
-/*
-EulerAngles IMU::getAnglesAccel(void) {
-    EulerAngles angles;
-    angles.roll = -atan2(-rawData.accel[0], rawData.accel[1]); // Convert to degrees
-    angles.pitch = -atan2(-rawData.accel[2], sgn(rawData.accel[1] * sqrt(rawData.accel[0]^2 + rawData.accel[1]^2))); // Convert to degrees
-    return angles;
+    return true;
 }
-*/
+
+
+void IMU::start() {
+    imu_timer.attachInterruptInterval(IMU_UPDATE_RATE * 1000000,  timerISR);
+}
+
+void IMU::stop() {
+    imu_timer.detachInterrupt();
+}
+
+void IMU::calibrate() {
+    cal.roll_offset = getEulerAngles().angle.roll;
+    cal.pitch_offset = getEulerAngles().angle.pitch;
+    cal.yaw_offset = getEulerAngles().angle.yaw;
+}
