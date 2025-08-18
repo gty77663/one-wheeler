@@ -7,3 +7,6 @@
 #define REACTION_WHEEL_ESC_PIN 0
 
 #define CAL_BUTTON_PIN 19
+
+#define LEFT_PROP_PIN 4
+#define RIGHT_PROP_PIN 5
