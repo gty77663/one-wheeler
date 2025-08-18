@@ -8,14 +8,12 @@ void ControlLoop::init(void) {
     millis_tmp = millis();
 }
 
-
 void ControlLoop::update(void) {
     if (!escRdy) {
         initESCs();
     }
 
     angles = imu.getEulerAngles();
-
     
     pidWheel.Compute();
     pidReactionWheel.Compute();
