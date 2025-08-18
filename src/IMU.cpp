@@ -113,7 +113,13 @@ void IMU::stop() {
 }
 
 void IMU::calibrate() {
-    cal.roll_offset = getEulerAngles().angle.roll;
-    cal.pitch_offset = getEulerAngles().angle.pitch;
-    cal.yaw_offset = getEulerAngles().angle.yaw;
+    // Calibrate using absolute angles, to avoid previous calibration influence
+    FusionEuler temp = getEulerAngles();
+    temp.angle.roll += cal.roll_offset;
+    temp.angle.pitch += cal.pitch_offset;
+    temp.angle.yaw += cal.yaw_offset;
+
+    cal.roll_offset = temp.angle.roll;
+    cal.pitch_offset = temp.angle.pitch;
+    cal.yaw_offset = temp.angle.yaw;
 }
