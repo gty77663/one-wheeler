@@ -10,3 +10,8 @@
 
 #define LEFT_PROP_PIN 4
 #define RIGHT_PROP_PIN 5
+
+// TODO: Assign actual pin values for the radio channels
+#define RADIO_CH1_PIN 1
+#define RADIO_CH2_PIN 1
+#define RADIO_CH_N 2
