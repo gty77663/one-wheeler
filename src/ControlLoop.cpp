@@ -1,4 +1,4 @@
-#include "control-loop.h"
+#include "ControlLoop.h"
 
 void ControlLoop::init(void) {
     imu.init();
@@ -63,3 +63,5 @@ double ControlLoop::convertThrottle(double throttle) {
     }
     return 0.0; // Stop
 }
+
+ControlLoop cl;

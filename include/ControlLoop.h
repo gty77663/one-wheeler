@@ -24,6 +24,10 @@ public:
 
     void init(void);
     void update(void);
+    void setWheelSetpoint(double setpoint) {
+        wheelLoop.setpoint = setpoint;
+    }
+    void setReactionWheelSetpoint(double setpoint);
 
 private:
     IMU imu;
@@ -40,3 +44,5 @@ private:
     static void convertThrottle(double throttle, double *convertedThrottle);
     static double convertThrottle(double throttle);
 };
+
+extern ControlLoop cl; // Declare the ControlLoop instance to be used in main.cpp
