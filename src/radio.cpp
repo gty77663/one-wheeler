@@ -36,7 +36,7 @@ void Radio::init(uint8_t ch_count, uint8_t pins[8]) {
     }
 }
 
-void Radio::readChannel(RadioChannels channel_n, uint16_t *value) {
+void Radio::readChannel(RadioChannels channel_n, uint8_t *value) {
     uint8_t ch_num_local = static_cast<uint8_t>(channel_n);
     if (ch_num_local < channelCount) {
         *value = channel_values[ch_num_local];

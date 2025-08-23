@@ -19,13 +19,13 @@ enum RadioChannels {
 class Radio {
 public:
     void init(uint8_t ch_count, uint8_t pins[8]);
-    void readChannel(RadioChannels channel_n, uint16_t *value);
+    void readChannel(RadioChannels channel_n, uint8_t *value);
 
 private:
     static Radio* instance;
     uint8_t channelCount; // Number of channels
     uint8_t channelPins[8]; // Array of channel pins
-    uint16_t channel_values[8];
+    uint8_t channel_values[8]; // In percentage from 0 to 100
     unsigned long channel_timers[8];
     static void ISRHandler(RadioChannels channel_n);
     static void ch1_ISR();
