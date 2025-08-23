@@ -13,4 +13,10 @@ void setup() {
 
 void loop() {
   controlLoop.update();
+  uint8_t ch1_value = 0;
+  uint8_t ch2_value = 0;
+  radio.readChannel(CH1, &ch1_value);
+  radio.readChannel(CH2, &ch2_value);
+  controlLoop.setWheelSetpoint(ch1_value);
+  controlLoop.setReactionWheelSetpoint(ch2_value);
 }
