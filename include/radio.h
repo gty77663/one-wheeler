@@ -5,10 +5,21 @@
 #define RADIO_MIN_DUTY_US 1000 // 50Hz for PWM
 #define RADIO_MAX_DUTY_US 2000 // 50Hz for PWM
 
+enum RadioChannels {
+    CH1 = 0,
+    CH2,
+    CH3,
+    CH4,
+    CH5,
+    CH6,
+    CH7,
+    CH8
+};
+
 class Radio {
 public:
     void init(uint8_t ch_count, uint8_t pins[8]);
-    void readChannel(uint8_t channel_n, uint16_t *value);
+    void readChannel(RadioChannels channel_n, uint16_t *value);
 
 private:
     static Radio* instance;
@@ -16,7 +27,7 @@ private:
     uint8_t channelPins[8]; // Array of channel pins
     uint16_t channel_values[8];
     unsigned long channel_timers[8];
-    static void ISRHandler(uint8_t channel_n);
+    static void ISRHandler(RadioChannels channel_n);
     static void ch1_ISR();
     static void ch2_ISR();
     static void ch3_ISR();

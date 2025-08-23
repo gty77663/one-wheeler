@@ -2,24 +2,25 @@
 
 Radio* Radio::instance = nullptr;
 
-void Radio::ISRHandler(uint8_t channel_n) {
-    if (instance && channel_n < instance->channelCount) {
-        if (digitalRead(instance->channelPins[channel_n]) == HIGH) {
-            instance->channel_timers[channel_n] = micros(); // Set value to 1 on HIGH
+void Radio::ISRHandler(RadioChannels channel_n) {
+    uint8_t ch_num_local = static_cast<uint8_t>(channel_n);
+    if (instance && ch_num_local < instance->channelCount) {
+        if (digitalRead(instance->channelPins[ch_num_local]) == HIGH) {
+            instance->channel_timers[ch_num_local] = micros(); // Set value to 1 on HIGH
         } else {
-            instance->channel_values[channel_n] = ((micros() - instance->channel_timers[channel_n] - RADIO_MIN_DUTY_US) / (RADIO_MAX_DUTY_US - RADIO_MIN_DUTY_US)) * 100;
+            instance->channel_values[ch_num_local] = ((micros() - instance->channel_timers[channel_n] - RADIO_MIN_DUTY_US) / (RADIO_MAX_DUTY_US - RADIO_MIN_DUTY_US)) * 100;
         }
     }
 }
 
-void Radio::ch1_ISR(){ISRHandler(0);}
-void Radio::ch2_ISR(){ISRHandler(1);}
-void Radio::ch3_ISR(){ISRHandler(2);}
-void Radio::ch4_ISR(){ISRHandler(3);}
-void Radio::ch5_ISR(){ISRHandler(4);}
-void Radio::ch6_ISR(){ISRHandler(5);}
-void Radio::ch7_ISR(){ISRHandler(6);}
-void Radio::ch8_ISR(){ISRHandler(7);}
+void Radio::ch1_ISR(){ISRHandler(CH1);}
+void Radio::ch2_ISR(){ISRHandler(CH2);}
+void Radio::ch3_ISR(){ISRHandler(CH3);}
+void Radio::ch4_ISR(){ISRHandler(CH4);}
+void Radio::ch5_ISR(){ISRHandler(CH5);}
+void Radio::ch6_ISR(){ISRHandler(CH6);}
+void Radio::ch7_ISR(){ISRHandler(CH7);}
+void Radio::ch8_ISR(){ISRHandler(CH8);}
 
 void Radio::init(uint8_t ch_count, uint8_t pins[8]) {
     instance = this; // Set the static instance pointer to this instance
@@ -35,9 +36,10 @@ void Radio::init(uint8_t ch_count, uint8_t pins[8]) {
     }
 }
 
-void Radio::readChannel(uint8_t channel_n, uint16_t *value) {
-    if (channel_n < channelCount) {
-        *value = channel_values[channel_n];
+void Radio::readChannel(RadioChannels channel_n, uint16_t *value) {
+    uint8_t ch_num_local = static_cast<uint8_t>(channel_n);
+    if (ch_num_local < channelCount) {
+        *value = channel_values[ch_num_local];
     } else {
         *value = 0; // Return 0 if channel number is out of range
     }
