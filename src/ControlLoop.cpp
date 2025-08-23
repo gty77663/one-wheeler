@@ -64,4 +64,12 @@ double ControlLoop::convertThrottle(double throttle) {
     return 0.0; // Stop
 }
 
+void ControlLoop::setWheelSetpoint(uint8_t setpoint){
+    wheelLoop.setpoint = setpoint * wheelLoop.extControlCoeff;
+}
+
+void ControlLoop::setReactionWheelSetpoint(uint8_t setpoint) {
+    reactionWheelLoop.setpoint = setpoint * reactionWheelLoop.extControlCoeff;
+}
+
 ControlLoop cl;
