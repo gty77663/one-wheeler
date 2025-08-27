@@ -8,7 +8,10 @@ void Radio::ISRHandler(RadioChannels channel_n) {
         if (digitalRead(instance->channelPins[ch_num_local]) == HIGH) {
             instance->channel_timers[ch_num_local] = micros(); // Set value to 1 on HIGH
         } else {
-            instance->channel_values[ch_num_local] = ((micros() - instance->channel_timers[channel_n] - RADIO_MIN_DUTY_US) / (RADIO_MAX_DUTY_US - RADIO_MIN_DUTY_US)) * 100;
+            unsigned long raw_pulse_width = micros() - instance->channel_timers[ch_num_local];
+            raw_pulse_width = constrain(raw_pulse_width, RADIO_MIN_DUTY_US, RADIO_MAX_DUTY_US);
+            uint16_t pulse_width = ceil((double)raw_pulse_width / 100) * 100;
+            instance->channel_values[ch_num_local] = static_cast<float>(pulse_width - RADIO_MIN_DUTY_US) / static_cast<float>(RADIO_MAX_DUTY_US - RADIO_MIN_DUTY_US) * 100.0f;
         }
     }
 }
