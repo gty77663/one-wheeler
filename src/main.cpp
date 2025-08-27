@@ -18,5 +18,4 @@ void loop() {
   radio.readChannel(CH1, &ch1_value);
   radio.readChannel(CH2, &ch2_value);
   controlLoop.setWheelSetpoint(ch1_value);
-  controlLoop.setReactionWheelSetpoint(ch2_value);
 }
