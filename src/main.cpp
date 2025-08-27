@@ -17,5 +17,6 @@ void loop() {
   uint8_t ch2_value = 0;
   radio.readChannel(CH1, &ch1_value);
   radio.readChannel(CH2, &ch2_value);
-  controlLoop.setWheelSetpoint(ch1_value);
+  controlLoop.setWheelSetpoint(static_cast<double>(ch1_value) - 50.0); // Middle point is 50%, so offset it by -50 and turn into double.
+  // TODO: Use ch2_value to activate props
 }

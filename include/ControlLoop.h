@@ -35,7 +35,7 @@ public:
 
     void init(void);
     void update(void);
-    void setWheelSetpoint(uint8_t setpoint);
+    void setWheelSetpoint(double setpoint);
 
 private:
     IMU imu;
